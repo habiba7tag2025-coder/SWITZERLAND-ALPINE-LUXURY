@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Design your bespoke luxury stay across the Swiss Alps, panoramic trains, and private experiences.">
+    <title>SWISS ALPINE LUXURY | Design Your Stay</title>
+
+    <!-- استدعاء خطوط أنيقة ومستقيمة تناسب طابع Quiet Luxury -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700&family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Internal CSS -->
+    <style>
+        /* المتغيرات اللونية للطابع السويسري الفاخر */
+        :root {
+            --ivory-bg: #FAF9F6;
+            --ivory-card: #FFFFFF;
+            --ivory-warm: #FCF9F0;
+            --forest-dark: #132A1E;
+            --forest-green: #182F23;
+            --forest-light: #28523D;
+            --matte-gold: #C2A363;
+            --gold-muted: #B89B5E;
+            --gold-bright: #DFC68E;
+            --gold-soft: rgba(194, 163, 99, 0.35);
+            --text-dark: #1E2421;
+            --text-muted: #5C6661;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-style: normal;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--ivory-bg);
+            color: var(--text-dark);
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            line-height: 1.75;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ================= مقدمة الصفحة (Page Header Banner) ================= */
+        .stay-hero {
+            background: linear-gradient(180deg, rgba(24, 47, 35, 0.04) 0%, rgba(194, 163, 99, 0.08) 100%);
+            border-bottom: 1px solid var(--gold-soft);
+            padding: 46px 5% 32px;
+            text-align: center;
+        }
+
+        .stay-hero-inner {
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .stay-kicker {
+            display: inline-block;
+            font-family: 'Cinzel', serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 2.2px;
+            text-transform: uppercase;
+            color: var(--gold-muted);
+            margin-bottom: 8px;
+        }
+
+        .stay-hero h1 {
+            font-family: 'Cinzel', 'Cormorant Garamond', serif;
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: var(--forest-green);
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .stay-hero p {
+            font-size: 0.96rem;
+            color: var(--text-muted);
+            max-width: 660px;
+            margin: 0 auto;
+        }
+
+        /* ================= الحاوية الرئيسية للفورم ================= */
+        .plan-container {
+            max-width: 980px;
+            width: 92%;
+            margin: 34px auto 52px;
+            flex: 1;
+        }
+
+        .stay-form {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* بطاقات الأقسام الثلاثة للفورم */
+        .form-card {
+            background-color: var(--ivory-card);
+            border: 1px solid var(--gold-soft);
+            border-radius: 10px;
+            padding: 24px 28px 28px;
+            box-shadow: 0 8px 24px rgba(24, 47, 35, 0.04);
+            position: relative;
+        }
+
+        .form-card-title {
+            font-family: 'Cinzel', 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--forest-green);
+            letter-spacing: 0.8px;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--gold-soft);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .form-card-title span.step-tag {
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--gold-muted);
+            background-color: var(--ivory-warm);
+            border: 1px solid var(--gold-soft);
+            padding: 2px 10px;
+            border-radius: 999px;
+        }
+
+        /* شبكات الحقول داخل كل كارد */
+        .fields-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px 22px;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .field-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .field-group label,
+        .field-label-text {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--forest-green);
+        }
+
+        .field-hint {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        /* تنسيق عناصر الإدخال والقوائم المنسدلة */
+        input[type="text"],
+        input[type="email"],
+        input[type="date"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 7px;
+            border: 1px solid rgba(194, 163, 99, 0.45);
+            background-color: var(--ivory-bg);
+            color: var(--text-dark);
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            font-size: 0.9rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            background-color: #FFFFFF;
+            border-color: var(--matte-gold);
+            box-shadow: 0 0 0 3px rgba(194, 163, 99, 0.16);
+        }
+
+        /* تنسيق شريط التمرير (Range Slider) للراحة والهدوء */
+        .range-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background-color: var(--ivory-bg);
+            border: 1px solid rgba(194, 163, 99, 0.35);
+            border-radius: 7px;
+            padding: 10px 14px;
+        }
+
+        input[type="range"] {
+            flex: 1;
+            accent-color: var(--matte-gold);
+            cursor: pointer;
+        }
+
+        .range-badge {
+            min-width: 64px;
+            text-align: center;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--forest-green);
+            background-color: var(--ivory-warm);
+            border: 1px solid var(--gold-soft);
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        /* حقل اختيار اللون المفضل للرحلة */
+        .color-picker-box {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background-color: var(--ivory-bg);
+            border: 1px solid rgba(194, 163, 99, 0.45);
+            border-radius: 7px;
+            padding: 8px 14px;
+        }
+
+        input[type="color"] {
+            width: 42px;
+            height: 34px;
+            border: 1px solid var(--gold-soft);
+            border-radius: 5px;
+            background: transparent;
+            cursor: pointer;
+            padding: 2px;
+        }
+
+        .color-code-label {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* صناديق الاختيار المتعددة (Checkboxes) للأنشطة */
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 4px;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--ivory-bg);
+            border: 1px solid rgba(194, 163, 99, 0.32);
+            border-radius: 7px;
+            padding: 10px 14px;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .check-item:hover {
+            border-color: var(--matte-gold);
+            background-color: var(--ivory-warm);
+        }
+
+        .check-item input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--forest-green);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .check-item span {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        /* رفع مستند أو طلب VIP */
+        .vip-upload-box {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background-color: var(--ivory-bg);
+            border: 1px dashed rgba(194, 163, 99, 0.65);
+            border-radius: 8px;
+            padding: 14px 16px;
+        }
+
+        .vip-upload-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .vip-upload-info strong {
+            font-size: 0.88rem;
+            color: var(--forest-green);
+        }
+
+        .vip-upload-info small {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        input[type="file"] {
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.82rem;
+            color: var(--text-dark);
+            max-width: 100%;
+        }
+
+        /* أزرار الإرسال وإعادة التعيين */
+        .form-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 14px;
+            margin-top: 6px;
+        }
+
+        .btn-gold {
+            background-color: var(--matte-gold);
+            color: #FFFFFF;
+            border: 1px solid var(--matte-gold);
+            padding: 11px 24px;
+            border-radius: 7px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(194, 163, 99, 0.25);
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .btn-gold:hover {
+            background-color: var(--gold-muted);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background-color: var(--ivory-card);
+            color: var(--forest-green);
+            border: 1px solid rgba(24, 47, 35, 0.28);
+            padding: 11px 20px;
+            border-radius: 7px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--ivory-warm);
+            border-color: var(--matte-gold);
+        }
+
+        /* رسالة تأكيد أنيقة بعد إرسال الفورم */
+        .stay-confirmation {
+            display: none;
+            margin-top: 20px;
+            background-color: var(--ivory-warm);
+            border: 1px solid var(--matte-gold);
+            border-right: 4px solid var(--forest-green);
+            border-radius: 8px;
+            padding: 18px 22px;
+            color: var(--forest-green);
+        }
+
+        .stay-confirmation.is-visible {
+            display: block;
+        }
+
+        .stay-confirmation h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.15rem;
+            margin-bottom: 6px;
+        }
+
+        .stay-confirmation p {
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        /* ================= زر أيقونة السماعة للتحكم في صوت نسيم الألب ================= */
+        .ambient-sound-btn {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1.5px solid var(--matte-gold);
+            background-color: rgba(19, 42, 30, 0.92);
+            color: #F3E5C0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+            z-index: 1200;
+            transition: transform 0.2s ease, background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .ambient-sound-btn:hover {
+            transform: scale(1.06);
+            background-color: var(--forest-light);
+        }
+
+        .ambient-sound-btn.is-muted {
+            color: rgba(243, 229, 192, 0.55);
+            border-color: rgba(194, 163, 99, 0.45);
+        }
+
+        .ambient-sound-btn svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+        }
+
+        /* ================= التذييل (Footer) ================= */
+        footer {
+            background-color: var(--forest-dark);
+            color: var(--ivory-bg);
+            text-align: center;
+            padding: 24px 5%;
+            border-top: 1px solid rgba(194, 163, 99, 0.4);
+        }
+
+        footer a {
+            color: var(--matte-gold);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* التجاوب مع الشاشات الصغيرة */
+        @media (max-width: 780px) {
+            .fields-grid-2,
+            .activities-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-card {
+                padding: 20px 18px 22px;
+            }
+
+            .stay-hero h1 {
+                font-size: 1.85rem;
+            }
+
+            .form-actions {
+                justify-content: stretch;
+            }
+
+            .form-actions button {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- استدعاء ملف الناف بار المنفصل (Navbar.html) -->
+    <div id="navbar-placeholder"></div>
+    <script>
+        fetch('Navbar.html')
+            .then((res) => res.text())
+            .then((html) => {
+                const container = document.getElementById('navbar-placeholder');
+                const range = document.createRange();
+                range.selectNode(container);
+                container.replaceWith(range.createContextualFragment(html));
+            })
+            .catch((err) => console.warn('Could not load Navbar.html:', err));
+    </script>
+
+    <!-- مقدمة صفحة تصميم الإقامة -->
+    <section class="stay-hero" aria-label="Design Your Stay Introduction">
+        <div class="stay-hero-inner">
+            <span class="stay-kicker">Bespoke Alpine Concierge</span>
+            <h1>Design Your Alpine Stay</h1>
+            <p>
+                Craft your private escape across Switzerland—selecting your departure and arrival peaks,
+                panoramic rail routes, serene travel dates, and tailored alpine experiences.
+            </p>
+        </div>
+    </section>
+
+    <!-- المحتوى الرئيسي ونموذج تصميم الإقامة -->
+    <main class="plan-container">
+        <form id="designStayForm" class="stay-form" novalidate>
+
+            <!-- القسم الأول: المعلومات والوجهة (Route & Guest Details) -->
+            <section class="form-card" aria-labelledby="sec-route-title">
+                <h2 class="form-card-title" id="sec-route-title">
+                    Route &amp; Guest Details
+                    <span class="step-tag">01</span>
+                </h2>
+
+                <div class="fields-grid-2">
+                    <div class="field-group">
+                        <label for="guestName">Full Name</label>
+                        <input type="text" id="guestName" name="guestName" placeholder="e.g. Kio / Alpine Guest" required>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="guestEmail">Email Address</label>
+                        <input type="email" id="guestEmail" name="guestEmail" placeholder="concierge@swissalpineluxury.ch" required>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="departureStation">Departure Hub</label>
+                        <select id="departureStation" name="departureStation">
+                            <option value="Zürich HB">Zürich HB</option>
+                            <option value="Geneva">Geneva</option>
+                            <option value="Interlaken Ost">Interlaken Ost</option>
+                            <option value="Lucerne">Lucerne</option>
+                        </select>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="arrivalDestination">Alpine Destination</label>
+                        <select id="arrivalDestination" name="arrivalDestination">
+                            <option value="St. Moritz">St. Moritz</option>
+                            <option value="Zermatt">Zermatt</option>
+                            <option value="Interlaken">Interlaken</option>
+                            <option value="Lake Geneva">Lake Geneva</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- القسم الثاني: خيارات الإقامة والقطارات (Stay & Train Preferences) -->
+            <section class="form-card" aria-labelledby="sec-stay-title">
+                <h2 class="form-card-title" id="sec-stay-title">
+                    Stay &amp; Train Preferences
+                    <span class="step-tag">02</span>
+                </h2>
+
+                <div class="fields-grid-2">
+                    <div class="field-group">
+                        <label for="arrivalDate">Arrival Date</label>
+                        <input type="date" id="arrivalDate" name="arrivalDate">
+                    </div>
+
+                    <div class="field-group">
+                        <label for="departureDate">Departure Date</label>
+                        <input type="date" id="departureDate" name="departureDate">
+                    </div>
+
+                    <div class="field-group">
+                        <label for="panoramicTrain">Panoramic Train Class</label>
+                        <select id="panoramicTrain" name="panoramicTrain">
+                            <option value="Glacier Express — Excellence Class">Glacier Express — Excellence Class</option>
+                            <option value="Bernina Express — Panorama Car">Bernina Express — Panorama Car</option>
+                            <option value="GoldenPass Express — First Class">GoldenPass Express — First Class</option>
+                        </select>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="guestsCount">Number of Guests</label>
+                        <input type="number" id="guestsCount" name="guestsCount" min="1" max="12" value="2">
+                    </div>
+
+                    <div class="field-group full-width">
+                        <label for="serenityPace">Alpine Serenity &amp; Pace Level</label>
+                        <div class="range-row">
+                            <span class="field-hint">Leisurely</span>
+                            <input type="range" id="serenityPace" name="serenityPace" min="1" max="5" value="4">
+                            <span class="field-hint">Active</span>
+                            <span class="range-badge" id="serenityPaceValue">4 / 5</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- القسم الثالث: تخصيص التجربة والأنشطة (Experience Customization) -->
+            <section class="form-card" aria-labelledby="sec-exp-title">
+                <h2 class="form-card-title" id="sec-exp-title">
+                    Experience Customization
+                    <span class="step-tag">03</span>
+                </h2>
+
+                <div class="fields-grid-2">
+                    <div class="field-group full-width">
+                        <label for="tripMoodColor">Signature Palette Accent</label>
+                        <div class="color-picker-box">
+                            <input type="color" id="tripMoodColor" name="tripMoodColor" value="#182F23">
+                            <span class="color-code-label" id="tripMoodColorLabel">Alpine Pine (#182F23)</span>
+                        </div>
+                    </div>
+
+                    <div class="field-group full-width">
+                        <span class="field-label-text">Curated Alpine Experiences</span>
+                        <div class="activities-grid">
+                            <label class="check-item">
+                                <input type="checkbox" name="experiences" value="Private Helicopter Transfer" checked>
+                                <span>Private Helicopter Transfer</span>
+                            </label>
+
+                            <label class="check-item">
+                                <input type="checkbox" name="experiences" value="Thermal Spa Retreat" checked>
+                                <span>Thermal Spa Retreat</span>
+                            </label>
+
+                            <label class="check-item">
+                                <input type="checkbox" name="experiences" value="Artisanal Chocolate Tasting" checked>
+                                <span>Artisanal Chocolate Tasting</span>
+                            </label>
+
+                            <label class="check-item">
+                                <input type="checkbox" name="experiences" value="Private Lakefront Yacht">
+                                <span>Private Lakefront Yacht</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="field-group full-width">
+                        <span class="field-label-text">VIP Concierge Brief / Preferences File</span>
+                        <div class="vip-upload-box">
+                            <div class="vip-upload-info">
+                                <strong>Attach Itinerary or Dietary / Suite Notes</strong>
+                                <small>Optional PDF, DOC, or note sheet for our concierge team</small>
+                            </div>
+                            <input type="file" id="vipBriefFile" name="vipBriefFile" accept=".pdf,.doc,.docx,.txt">
+                        </div>
+                    </div>
+
+                    <div class="field-group full-width">
+                        <label for="specialNotes">Special Concierge Requests</label>
+                        <textarea id="specialNotes" name="specialNotes" rows="3" placeholder="Share preferred hotel views, transfer timing, or quiet suite requests..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="reset" class="btn-outline" id="resetStayBtn">Reset</button>
+                    <button type="submit" class="btn-gold">Design Your Stay</button>
+                </div>
+            </section>
+        </form>
+
+        <!-- ملخص تأكيد الحجز بعد الإرسال -->
+        <div id="stayConfirmation" class="stay-confirmation" role="status" aria-live="polite">
+            <h3>Your Alpine Stay Request Is Ready</h3>
+            <p id="staySummaryText"></p>
+        </div>
+    </main>
+
+    <!-- ملف الصوت الخلفي وأيقونة السماعة (نفس معرفات وإعدادات script.js) -->
+    <audio id="alpineAmbientAudio" loop preload="auto">
+        <source src="main odiuo.mp3" type="audio/mpeg">
+    </audio>
+
+    <button type="button"
+            id="ambientSoundToggle"
+            class="ambient-sound-btn is-muted"
+            aria-label="Toggle alpine ambient audio"
+            title="Toggle Alpine Ambient Audio">
+        <svg id="speakerIconOn" viewBox="0 0 24 24" aria-hidden="true" style="display: none;">
+            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+        </svg>
+        <svg id="speakerIconOff" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+        </svg>
+    </button>
+
+    <!-- التذييل (Footer) -->
+    <footer>
+        <p>
+            <strong>SWISS ALPINE LUXURY</strong> &copy; 2026 Luxury Swiss Travel Gateway
+        </p>
+        <p>
+            <small>
+                All rights reserved &nbsp;|&nbsp;
+                <a href="index.html">Return to Home</a>
+            </small>
+        </p>
+    </footer>
+
+    <!-- استدعاء ملف الصوت والتحكم الرئيسي -->
+    <script src="script.js"></script>
+
+    <!-- تفاعل خفيف للفورم وعرض القيم -->
+    <script>
+        (function () {
+            const form = document.getElementById('designStayForm');
+            const paceInput = document.getElementById('serenityPace');
+            const paceValue = document.getElementById('serenityPaceValue');
+            const colorInput = document.getElementById('tripMoodColor');
+            const colorLabel = document.getElementById('tripMoodColorLabel');
+            const confirmationBox = document.getElementById('stayConfirmation');
+            const summaryText = document.getElementById('staySummaryText');
+            const resetBtn = document.getElementById('resetStayBtn');
+
+            if (paceInput && paceValue) {
+                paceInput.addEventListener('input', () => {
+                    paceValue.textContent = `${paceInput.value} / 5`;
+                });
+            }
+
+            if (colorInput && colorLabel) {
+                colorInput.addEventListener('input', () => {
+                    colorLabel.textContent = `Selected Accent (${colorInput.value.toUpperCase()})`;
+                });
+            }
+
+            if (resetBtn) {
+                resetBtn.addEventListener('click', () => {
+                    setTimeout(() => {
+                        if (paceValue) paceValue.textContent = '4 / 5';
+                        if (colorLabel) colorLabel.textContent = 'Alpine Pine (#182F23)';
+                        if (confirmationBox) confirmationBox.classList.remove('is-visible');
+                    }, 0);
+                });
+            }
+
+            if (form && confirmationBox && summaryText) {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+
+                    const departure = document.getElementById('departureStation')?.value || 'Zürich HB';
+                    const destination = document.getElementById('arrivalDestination')?.value || 'St. Moritz';
+                    const train = document.getElementById('panoramicTrain')?.value || 'Glacier Express';
+                    const guests = document.getElementById('guestsCount')?.value || '2';
+                    const selectedExp = Array.from(form.querySelectorAll('input[name="experiences"]:checked'))
+                        .map((el) => el.value);
+
+                    const expLabel = selectedExp.length ? selectedExp.join(', ') : 'Custom Concierge Selection';
+                    summaryText.textContent = `Route from ${departure} to ${destination} via ${train} for ${guests} guest(s) — Experiences: ${expLabel}.`;
+                    confirmationBox.classList.add('is-visible');
+                    confirmationBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
